@@ -1,0 +1,10 @@
+{
+  "name": "myarux",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i ./_src/tw.css -o ./css/tailwind.css --minify",
+    "watch": "tailwindcss -i ./_src/tw.css -o ./css/tailwind.css --watch",
+    "build": "npm run css && node _src/bump.js"
+  },
+  "devDependencies": { "tailwindcss": "^3.4.17" }
+}
