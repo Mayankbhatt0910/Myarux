@@ -1,0 +1,4 @@
+{"name":"myarux","private":true,"type":"module","engines":{"node":">=24"},
+"scripts":{"dev":"vite","api":"node --env-file-if-exists=.env server.js","build":"vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node prerender.js","start":"node --env-file-if-exists=.env server.js"},
+"dependencies":{"@react-three/fiber":"^8.17.10","express":"^4.21.2","express-rate-limit":"^7.5.0","gsap":"^3.12.5","helmet":"^8.1.0","lenis":"^1.3.0","nodemailer":"^10.6.6","react":"^18.3.1","react-dom":"^18.3.1","react-icons":"^5.4.0","three":"^0.170.0"},
+"devDependencies":{"@vitejs/plugin-react":"^4.3.4","vite":"^6.0.0"}}
