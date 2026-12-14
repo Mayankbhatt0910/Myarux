@@ -118,15 +118,42 @@ function Contact() {
   async function send(e) {
     e.preventDefault()
     const form = e.currentTarget
+    const raw = Object.fromEntries(new FormData(form))
+
+    // Ignore honeypot spam submissions
+    if (raw.website) return
+
     setBusy(true)
     setStatus('Sending…')
     try {
-      const r = await fetch('/api/leads', {
+      const payload = {
+        access_key: 'YOUR_WEB3FORMS_ACCESS_KEY',
+        subject: `New Myarux Enquiry from ${raw.name || 'Website Visitor'}`,
+        from_name: 'Myarux Website',
+        name: raw.name,
+        business: raw.business,
+        email: raw.email,
+        phone: raw.phone,
+        plan: raw.plan || plan,
+        type: raw.type,
+        timeline: raw.timeline,
+        domain: raw.domain,
+        message: raw.message
+      }
+
+      const r = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
       })
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error)
+      const data = await r.json().catch(() => ({}))
+      if (!r.ok || !data.success) {
+        throw new Error(data.message || 'Could not send. Please try again.')
+      }
+
       form.reset()
       setPlan('')
       setStatus('Enquiry sent. Check your email for confirmation.')
@@ -135,7 +162,6 @@ function Contact() {
     }
     setBusy(false)
   }
-
   return (
     <section className="wrap">
       <form onSubmit={send}>
