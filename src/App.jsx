@@ -130,6 +130,7 @@ function Contact() {
         access_key: '422693c6-6486-4823-85ba-09df991becb0',
         subject: `New Myarux Enquiry from ${raw.name || 'Website Visitor'}`,
         from_name: 'Myarux Website',
+        replyto: raw.email,
         name: raw.name,
         business: raw.business,
         email: raw.email,
