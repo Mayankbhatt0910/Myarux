@@ -131,7 +131,6 @@ function Contact() {
         subject: `New Myarux Enquiry from ${raw.name || 'Website Visitor'}`,
         from_name: 'Myarux Website',
         replyto: raw.email,
-        replyto: raw.email,
         name: raw.name,
         business: raw.business,
         email: raw.email,
