@@ -258,6 +258,16 @@ li h3 { font-size: 1.5rem; }
 .bubble.b3 .bubble-inner { animation: floatA 5.5s ease-in-out infinite reverse; animation-delay: 1.3s; }
 .bubble.b3::after { animation-delay: 2.5s; }
 
+.bg-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+}
+.bg-canvas.is-visible {
+  opacity: 1;
+}
+
 @keyframes explodeRight {
   0% { opacity: 0; transform: translate(-210px, 28px) scale(.12) rotate(-14deg); }
   65% { opacity: 1; transform: translate(12px, -6px) scale(1.07) rotate(3deg); }

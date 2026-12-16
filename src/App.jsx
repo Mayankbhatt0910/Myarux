@@ -4,8 +4,9 @@ import Lenis from 'lenis'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Footer from './Footer'
 import { pages, plans, steps } from './pages'
+import Scene from './Scene'
 
-const Scene = lazy(() => import('./Scene'))
+
 
 class SceneBoundary extends Component {
   state = { failed: false }
@@ -15,7 +16,6 @@ class SceneBoundary extends Component {
 
 function Backdrop({ soft }) {
   const progress = useRef(0)
-  const [ready, setReady] = useState(false)
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -25,32 +25,14 @@ function Backdrop({ soft }) {
       end: 'bottom bottom',
       onUpdate: s => { progress.current = s.progress * 3 }
     })
-
-    let mounted = false
-    const mount = () => {
-      if (mounted) return
-      mounted = true
-      setReady(true)
-    }
-
-    const events = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown']
-    events.forEach(ev => window.addEventListener(ev, mount, { once: true, passive: true }))
-    const timer = setTimeout(mount, 3500)
-
-    return () => {
-      t.kill()
-      events.forEach(ev => window.removeEventListener(ev, mount))
-      clearTimeout(timer)
-    }
+    return () => t.kill()
   }, [])
 
   return (
     <div className={soft ? 'bg soft' : 'bg'}>
-      {ready && (
-        <SceneBoundary>
-          <Suspense fallback={null}><Scene progress={progress} /></Suspense>
-        </SceneBoundary>
-      )}
+      <SceneBoundary>
+        <Scene progress={progress} />
+      </SceneBoundary>
     </div>
   )
 }
