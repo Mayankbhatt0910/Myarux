@@ -16,8 +16,8 @@ class SceneBoundary extends Component {
 function Backdrop({ soft }) {
   const progress = useRef(0)
   const [ready, setReady] = useState(false)
+
   useEffect(() => {
-    setReady(true)
     gsap.registerPlugin(ScrollTrigger)
     const t = ScrollTrigger.create({
       trigger: 'main',
@@ -25,8 +25,29 @@ function Backdrop({ soft }) {
       end: 'bottom bottom',
       onUpdate: s => { progress.current = s.progress * 3 }
     })
-    return () => t.kill()
+
+    let mounted = false
+    const mount = () => {
+      if (mounted) return
+      mounted = true
+      setReady(true)
+    }
+
+    window.addEventListener('pointerdown', mount, { once: true, passive: true })
+    window.addEventListener('scroll', mount, { once: true, passive: true })
+    window.addEventListener('keydown', mount, { once: true, passive: true })
+
+    const timer = setTimeout(mount, 300)
+
+    return () => {
+      t.kill()
+      window.removeEventListener('pointerdown', mount)
+      window.removeEventListener('scroll', mount)
+      window.removeEventListener('keydown', mount)
+      clearTimeout(timer)
+    }
   }, [])
+
   return (
     <div className={soft ? 'bg soft' : 'bg'}>
       {ready && (
@@ -120,7 +141,6 @@ function Contact() {
     const form = e.currentTarget
     const raw = Object.fromEntries(new FormData(form))
 
-    // Ignore honeypot spam submissions
     if (raw.website) return
 
     setBusy(true)
@@ -163,6 +183,7 @@ function Contact() {
     }
     setBusy(false)
   }
+
   return (
     <section className="wrap">
       <form onSubmit={send}>
@@ -238,20 +259,54 @@ export default function App({ path = '/' }) {
     document.title = page.title
     gsap.registerPlugin(ScrollTrigger)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const ctx = gsap.context(() => {
       if (home) {
-        gsap.from('.word span', { yPercent: 60, rotateX: -80, opacity: 0, stagger: 0.09, duration: 1.1, delay: 0.4, ease: 'power3.out' })
+        gsap.from('.word span', {
+          yPercent: 60,
+          rotateX: -80,
+          opacity: 0,
+          stagger: 0.09,
+          duration: 1.1,
+          delay: 0.4,
+          ease: 'power3.out'
+        })
       }
-      gsap.from('.title > *', { y: 40, opacity: 0, stagger: 0.12, delay: 0.3 })
-      gsap.utils.toArray('.reveal').forEach(el =>
-        gsap.from(el, { y: 60, opacity: 0, duration: 0.8, scrollTrigger: { trigger: el, start: 'top 90%' } })
-      )
+
+      gsap.from('.title > *', {
+        y: 20,
+        stagger: 0.07,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      })
+
+      const items = gsap.utils.toArray('.reveal, form > label, form > button')
+      if (items.length) {
+        gsap.set(items, { y: 28, opacity: 0 })
+
+        ScrollTrigger.batch(items, {
+          start: 'top 95%',
+          once: true,
+          onEnter: batch =>
+            gsap.to(batch, {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.07,
+              ease: 'power2.out',
+              overwrite: true,
+              clearProps: 'transform,opacity'
+            })
+        })
+      }
     })
+
     return () => ctx.revert()
   }, [home, page.title])
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
     gsap.registerPlugin(ScrollTrigger)
     const lenis = new Lenis({ lerp: 0.09 })
     const raf = t => lenis.raf(t * 1000)
@@ -272,7 +327,7 @@ export default function App({ path = '/' }) {
     <>
       <Backdrop soft={!home} />
       <header>
-        <a href="/" className="logo">myarux</a>
+        <a href="/" className="logo">Myarux</a>
         <nav className="top">
           {['/about', '/services', '/packages', '/contact'].map(u => (
             <a key={u} href={u}>{pages[u].nav}</a>
