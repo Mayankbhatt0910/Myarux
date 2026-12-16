@@ -357,12 +357,14 @@ select:invalid { color: #738b91; }
 /* Footer */
 footer { background: var(--bg); padding: 2px 2vw 0; }
 .panel { background: var(--surface); border-radius: clamp(28px, 6vw, 90px); overflow: hidden; }
-.cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding: 64px 7vw 40px; }
+.cols { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr 1fr; gap: 32px; padding: 64px 7vw 40px; }
 .tagline { font-size: 1.4rem; font-weight: 500; line-height: 1.25; max-width: 18ch; }
 footer h3 { font-size: 1rem; font-weight: 500; margin-bottom: 12px; }
 .footer-links { display: grid; gap: 4px; }
 footer nav a { display: block; color: var(--muted); padding: 2px 0; }
 footer nav a:hover { color: var(--ink); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills a { display: flex; align-items: center; gap: 6px; background: var(--bg); border-radius: 99px; padding: 6px 12px; font-size: .85rem; }
 .cta a { display: flex; align-items: center; gap: 10px; font-size: 1.4rem; }
 .cta i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-style: normal; font-size: 1rem; flex-shrink: 0; }
 .cta .call { color: var(--accent); }
