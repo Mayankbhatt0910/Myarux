@@ -33,17 +33,13 @@ function Backdrop({ soft }) {
       setReady(true)
     }
 
-    window.addEventListener('pointerdown', mount, { once: true, passive: true })
-    window.addEventListener('scroll', mount, { once: true, passive: true })
-    window.addEventListener('keydown', mount, { once: true, passive: true })
-
-    const timer = setTimeout(mount, 300)
+    const events = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown']
+    events.forEach(ev => window.addEventListener(ev, mount, { once: true, passive: true }))
+    const timer = setTimeout(mount, 3500)
 
     return () => {
       t.kill()
-      window.removeEventListener('pointerdown', mount)
-      window.removeEventListener('scroll', mount)
-      window.removeEventListener('keydown', mount)
+      events.forEach(ev => window.removeEventListener(ev, mount))
       clearTimeout(timer)
     }
   }, [])

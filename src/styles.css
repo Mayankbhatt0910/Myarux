@@ -148,8 +148,8 @@ header {
 }
 ol { list-style: none; }
 li h3 { font-size: 1.5rem; }
-.steps li { padding: 14px 0 14px 18px; border-left: 3px solid var(--line); opacity: .35; transition: opacity .3s; }
-.steps li.on { opacity: 1; border-color: var(--accent); }
+.steps li { padding: 14px 0 14px 18px; border-left: 3px solid var(--line); color: var(--muted); transition: color .3s, border-color .3s; }
+.steps li.on { color: var(--ink); border-color: var(--accent); }
 
 /* Exploding & Floating Bubbles */
 .bubble-stage {
